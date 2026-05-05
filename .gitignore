@@ -21,6 +21,7 @@ env/
 # Local Codex / agent metadata
 .agents/
 .codex/
+consigne.md
 
 # Environment files
 .env
