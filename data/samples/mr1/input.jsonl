@@ -1,0 +1,7 @@
+{"number": 2010, "name": "CONFLUENCE/DARSE", "status": "OPEN", "bike_stands": 22, "available_bikes": 1, "available_bike_stands": 21, "last_update": 1712473200000, "position": {"lat": 45.7432, "lng": 4.8157}}
+{"number": 2010, "name": "CONFLUENCE/DARSE", "status": "OPEN", "bike_stands": 22, "available_bikes": 0, "available_bike_stands": 22, "last_update": 1712473260000, "position": {"lat": 45.7432, "lng": 4.8157}}
+{"number": 2010, "name": "CONFLUENCE/DARSE", "status": "OPEN", "bike_stands": 22, "available_bikes": 2, "available_bike_stands": 20, "last_update": 1712473320000, "position": {"lat": 45.7432, "lng": 4.8157}}
+{"number": 2025, "name": "PART-DIEU", "status": "OPEN", "bike_stands": 20, "available_bikes": 18, "available_bike_stands": 2, "last_update": 1712473200000, "position": {"lat": 45.7608, "lng": 4.8580}}
+{"number": 2025, "name": "PART-DIEU", "status": "CLOSED", "bike_stands": 20, "available_bikes": 20, "available_bike_stands": 0, "last_update": 1712473260000, "position": {"lat": 45.7608, "lng": 4.8580}}
+{"number": 3090, "name": "VAISE", "status": "OPEN", "bike_stands": 24, "available_bikes": 12, "available_bike_stands": 12, "last_update": 1712473200000, "position": {"lat": 45.7815, "lng": 4.8041}}
+not-a-json-line

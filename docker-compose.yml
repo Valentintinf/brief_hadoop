@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  namenode:
+    image: apache/hadoop:3.4.3
+    container_name: velo-namenode
+    hostname: namenode
+    user: "0:0"
+    command: ["/bin/bash", "/opt/bootstrap/start-namenode.sh"]
+    ports:
+      - "9870:9870"
+      - "9820:9820"
+    volumes:
+      - namenode:/data/hdfs/namenode
+      - ./config/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./scripts/bootstrap/start-namenode.sh:/opt/bootstrap/start-namenode.sh:ro
+
+  datanode:
+    image: apache/hadoop:3.4.3
+    container_name: velo-datanode
+    hostname: datanode
+    user: "0:0"
+    depends_on:
+      - namenode
+    command: ["/bin/bash", "/opt/bootstrap/start-datanode.sh"]
+    ports:
+      - "9864:9864"
+    volumes:
+      - datanode:/data/hdfs/datanode
+      - ./config/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./scripts/bootstrap/start-datanode.sh:/opt/bootstrap/start-datanode.sh:ro
+
+volumes:
+  namenode:
+  datanode:
