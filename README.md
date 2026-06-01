@@ -46,18 +46,12 @@ brief_hadoop/
 └── docker-compose.yml
 ```
 
-## Pourquoi cette structure
+## Structure
 
 - `config/` : configuration technique du cluster
 - `data/samples/` : jeux d'essai versionnables
 - `jobs/` : logique métier MapReduce, rangée par job
 - `scripts/` : scripts d'exploitation, de bootstrap et de tests
-
-L'idée est d'éviter les fichiers Python à la racine et de séparer clairement :
-- ce qui est de la configuration
-- ce qui est du code
-- ce qui est de la donnée de test
-- ce qui est de l'automatisation
 
 ## Démarrage du cluster
 
@@ -156,36 +150,3 @@ Sortie attendue sur l'échantillon :
 4040    100%    0   NONE
 5050    100%    0   NONE
 ```
-
-## Spécification fonctionnelle du TP
-
-Le sujet impose à terme :
-
-1. un stockage HDFS en zones `raw`, `processed`, `analytics`
-2. 4 jobs Hadoop Streaming Python
-3. des tables Hive externes
-4. des requêtes métier
-5. idéalement une traçabilité Atlas
-
-Les jobs attendus sont :
-
-- `MR1` : calcul du taux de charge des stations
-- `MR2` : détection d'anomalies
-- `MR3` : agrégats horaire/quartier
-- `MR4` : heatmap stratégique d'investissement
-
-## Convention de nommage
-
-On suit ici une convention simple :
-
-- les répertoires portent la responsabilité : `jobs`, `scripts`, `config`, `data`
-- chaque job a son propre dossier : `jobs/mr1`, `jobs/mr2`
-- les fichiers d'entrée de test sont en `jsonl`
-- les scripts shell sont nommés avec un verbe : `start-*`, `test_*`, `init_*`
-
-## Prochaines étapes
-
-- ajouter `MR3` dans `jobs/mr3/`
-- ajouter `MR4` dans `jobs/mr4/`
-- créer des scripts de lancement Hadoop pour chaque job
-- préparer les tables Hive
